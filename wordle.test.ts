@@ -19,4 +19,8 @@ describe('Wordle', () => {
             wordle("apple", "apple");
         }).not.toThrow();
     });
+
+    test("Returns '22222' when both target and guess are the same words", () => {
+        expect(wordle("apple", "apple")).toBe("22222");
+    });
 })
