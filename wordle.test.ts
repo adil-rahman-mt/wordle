@@ -23,4 +23,8 @@ describe('Wordle', () => {
     test("Returns '22222' when both target and guess are the same words", () => {
         expect(wordle("apple", "apple")).toBe("22222");
     });
-})
+
+    test("Returns '00000' when there are no correct letters in the guess", () => {
+        expect(wordle("apple", "truck")).toBe("00000");
+    });
+});
