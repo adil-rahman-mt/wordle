@@ -7,4 +7,10 @@ describe('Wordle', () => {
             wordle("target", "guess");
         }).toThrow();
     });
+
+    test('Throws an error when guess length is not 5', () => {
+        expect(() => {
+            wordle("apple", "guesses");
+        }).toThrow();
+    });    
 })
