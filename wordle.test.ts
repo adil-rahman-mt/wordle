@@ -1,8 +1,10 @@
-import {sum} from "./wordle"
+import {wordle} from "./wordle"
 import { describe, test, expect } from "@jest/globals"
 
-describe('Sum function', () =>{
-    test('Returns correct value', () =>{
-        expect(sum(2, 3)).toEqual(5)
-    })
+describe('Wordle', () => {
+    test('Throws an error when target length is not 5', () => {
+        expect(() => {
+            wordle("target", "guess");
+        }).toThrow();
+    });
 })

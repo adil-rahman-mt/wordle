@@ -1,3 +1,4 @@
-export const sum = (num1: number, num2: number): number =>{
-    return 5
+export const wordle = (target: string, guess: string): string => {
+    
+    throw new Error("Invalid length!");
 }
