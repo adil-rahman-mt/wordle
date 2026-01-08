@@ -8,5 +8,7 @@ export const wordle = (target: string, guess: string): string => {
 
     if (target === guess) return "22222";
 
+    if (target[0] === guess[0]) return "20000";
+
     return "00000";
 };

@@ -27,4 +27,8 @@ describe('Wordle', () => {
     test("Returns '00000' when there are no correct letters in the guess", () => {
         expect(wordle("apple", "truck")).toBe("00000");
     });
+
+    test("Returns '20000' when first letter is correct and the remaining are incorrect", () => {
+        expect(wordle("apple", "aruck")).toBe("20000");
+    });
 });
