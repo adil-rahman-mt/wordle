@@ -54,6 +54,9 @@ describe('Wordle', () => {
         ["abcde", "pcttt", "01000"],
         ["qwert", "atbwk", "01010"],
         ["abcde", "zaaaa", "01000"],
+        ["truck", "ccrra", "10100"],
+        ["games", "tssgg", "01010"],
+        ["aaadb", "ddkaa", "10011"],
     ])("Returns expected result when letters are in target, but in the wrong position", (target, guess, result) => {
         expect(wordle(target, guess)).toBe(result);
     });

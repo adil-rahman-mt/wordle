@@ -7,20 +7,14 @@ export const wordle = (target: string, guess: string): string => {
     };
 
     let result = [];
-    let lettersFound = [];
+    let lettersRemaining = target
 
     for (let i = 0; i < 5; i++) {
         if (target[i] === guess[i]) {
             result[i] = "2";
-            lettersFound.push(target[i]);
+            lettersRemaining = lettersRemaining.replace(guess[i], "");
         }
         else result[i] = "0";
-    }
-
-    let lettersRemaining = target
-
-    for (const letter in lettersFound) {
-        lettersRemaining = lettersRemaining.replace(letter, "");
     }
 
     for (let i = 0; i < 5; i++) {
