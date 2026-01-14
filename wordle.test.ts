@@ -1,4 +1,4 @@
-import {wordle} from "./wordle"
+import { wordle } from "./wordle"
 import { describe, test, expect } from "@jest/globals"
 
 describe('Wordle', () => {
@@ -20,15 +20,32 @@ describe('Wordle', () => {
         }).not.toThrow();
     });
 
-    test("Returns '22222' when both target and guess are the same words", () => {
-        expect(wordle("apple", "apple")).toBe("22222");
+    test.each([
+        ["aaaaa", "aaaaa", "22222"],
+        ["bbbbb", "bbbbb", "22222"]
+    ])("Returns '22222' when both target and guess are the same words", (target, guess, result) => {
+        expect(wordle(target, guess)).toBe(result);
     });
 
-    test("Returns '00000' when there are no correct letters in the guess", () => {
-        expect(wordle("apple", "truck")).toBe("00000");
+    test.each([
+        ["aaaaa", "bbbbb", "00000"],
+        ["aaaaa", "bbbbb", "00000"]
+    ])("Returns '00000' when there are no correct letters in the guess", (target, guess, result) => {
+        expect(wordle(target, guess)).toBe(result);
     });
 
-    test("Returns '20000' when first letter is correct and the remaining are incorrect", () => {
-        expect(wordle("apple", "aruck")).toBe("20000");
+    test.each([
+        ["apple", "aruck", "20000"],
+        ["tpple", "truck", "20000"]
+    ])("Returns expected result when first letter is correct and the remaining are incorrect", (target, guess, result) => {
+        expect(wordle(target, guess)).toBe(result);
     });
+
+    test.each([
+        ["apple", "zpzle", "02022"],
+        ["abcde", "aacdy", "20220"],
+        ["abczy", "afffy", "20002"],
+    ])("Returns expected result when letters are in correct position", (target, guess, result) => {
+        expect(wordle(target, guess)).toBe(result);
+    })
 });

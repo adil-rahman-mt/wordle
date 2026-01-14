@@ -6,9 +6,12 @@ export const wordle = (target: string, guess: string): string => {
         throw new Error("Invalid length!");
     };
 
-    if (target === guess) return "22222";
+    let result = ""
 
-    if (target[0] === guess[0]) return "20000";
+    for (let i = 0; i < 5; i++) {
+        if (target[i] === guess[i]) result += "2"
+        else result += "0"
+    }
 
-    return "00000";
+    return result;
 };
