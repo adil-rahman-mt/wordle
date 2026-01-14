@@ -9,8 +9,9 @@ export const wordle = (target: string, guess: string): string => {
     let result = ""
 
     for (let i = 0; i < 5; i++) {
-        if (target[i] === guess[i]) result += "2"
-        else result += "0"
+        if (target[i] === guess[i]) result += "2";
+        else if (target.includes(guess[i])) result += 1;
+        else result += "0";
     }
 
     return result;

@@ -43,9 +43,15 @@ describe('Wordle', () => {
 
     test.each([
         ["apple", "zpzle", "02022"],
-        ["abcde", "aacdy", "20220"],
+        ["abcde", "azcdy", "20220"],
         ["abczy", "afffy", "20002"],
     ])("Returns expected result when letters are in correct position", (target, guess, result) => {
         expect(wordle(target, guess)).toBe(result);
-    })
+    });
+
+    test.each([
+        ["apple", "pkkkk", "10000"],
+    ])("Returns expected result when letters are in target, but in the wrong position", (target, guess, result) => {
+        expect(wordle(target, guess)).toBe(result);
+    });
 });
