@@ -60,4 +60,12 @@ describe('Wordle', () => {
     ])("Returns expected result when letters are in target, but in the wrong position", (target, guess, result) => {
         expect(wordle(target, guess)).toBe(result);
     });
+
+    test.each([
+        ["jumps", "spmuj", "11211"],
+        ["aabbc", "cabab", "12211"],
+        ["aabbc", "cabaz", "12210"],
+    ])("Returns expected result when we have a mix of letters in correct position and incorrect position", (target, guess, result) => {
+        expect(wordle(target, guess)).toBe(result);
+    });
 });

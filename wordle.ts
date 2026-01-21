@@ -6,25 +6,34 @@ export const wordle = (target: string, guess: string): string => {
         throw new Error("Invalid length!");
     };
 
-    let result = [];
-    let lettersRemaining = target
+    let result = "00000";
+    result = resolveCorrectLetters(target, guess, result);
+    result = resolveCorrectLettersInWrongPosition(result, target, guess);
+    return result;
+};
 
-    for (let i = 0; i < 5; i++) {
+function resolveCorrectLetters(target: string, guess: string, result: string) :string {
+    let resultArray = result.split("");
+    for (let i = 0; i < target.length; i++) {
         if (target[i] === guess[i]) {
-            result[i] = "2";
-            lettersRemaining = lettersRemaining.replace(guess[i], "");
-        }
-        else result[i] = "0";
+            resultArray[i] = "2";
+        };
     }
+    return resultArray.join("");
+};
 
-    for (let i = 0; i < 5; i++) {
-        if (result[i] !== "2") {
-            if (lettersRemaining.includes(guess[i])) {
-                result[i] = "1"
-                lettersRemaining = lettersRemaining.replace(guess[i], "");
-            };
+function resolveCorrectLettersInWrongPosition(result: string, target: string, guess: string) {
+    let resultArray = result.split("");
+    let lettersRemaining = getRemainingLetters(target, resultArray)
+    for (let i = 0; i < guess.length; i++) {
+        if (resultArray[i] !== "2" && lettersRemaining.includes(guess[i])) {
+            resultArray[i] = "1";
+            lettersRemaining = lettersRemaining.replace(guess[i], "");
         };
     };
-
-    return result.join("");
+    return resultArray.join("");
 };
+
+function getRemainingLetters(target: string, resultArray: string[]) {
+    return target.split("").filter((x, idx) => resultArray[idx] !== "2").join("");
+}
