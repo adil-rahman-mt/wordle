@@ -1,39 +1,54 @@
-export const wordle = (target: string, guess: string): string => {
+const EXPECTED_LENGTH = 5
 
-    const EXPECTED_LENGTH = 5
+const CORRECT = "2"
+const WRONG_POSITION = "1"
+const WRONG = "0"
 
-    if (target.length != EXPECTED_LENGTH || guess.length != EXPECTED_LENGTH) {
+export const wordle = (target_word: string, guess: string): string => {
+
+    if (target_word.length != EXPECTED_LENGTH || guess.length != EXPECTED_LENGTH) {
         throw new Error("Invalid length!");
     };
 
-    let result = "00000";
-    result = resolveCorrectLetters(target, guess, result);
-    result = resolveCorrectLettersInWrongPosition(result, target, guess);
-    return result;
-};
-
-function resolveCorrectLetters(target: string, guess: string, result: string) :string {
-    let resultArray = result.split("");
-    for (let i = 0; i < target.length; i++) {
-        if (target[i] === guess[i]) {
-            resultArray[i] = "2";
-        };
+    let output = "";
+    for (let position = 0; position < guess.length; position++) {
+        output += getOutputForPosition(position, guess, target_word, output);
     }
-    return resultArray.join("");
+    return output;
 };
 
-function resolveCorrectLettersInWrongPosition(result: string, target: string, guess: string) {
-    let resultArray = result.split("");
-    let lettersRemaining = getRemainingLetters(target, resultArray)
-    for (let i = 0; i < guess.length; i++) {
-        if (resultArray[i] !== "2" && lettersRemaining.includes(guess[i])) {
-            resultArray[i] = "1";
-            lettersRemaining = lettersRemaining.replace(guess[i], "");
-        };
-    };
-    return resultArray.join("");
-};
-
-function getRemainingLetters(target: string, resultArray: string[]) {
-    return target.split("").filter((x, idx) => resultArray[idx] !== "2").join("");
+function getAllPositionsOfLetterInWord(letter: string, word: string): number[] {
+    let matches = [];
+    for (let i = 0; i < word.length; i++) {
+        if (word[i] == letter) matches.push(i);
+    }
+    return matches;
 }
+
+function getOutputForPosition(position: number, guess: string, target_word: string, current_output: string) {
+    let letter = guess[position];
+    let positionsLetterAppears = getAllPositionsOfLetterInWord(letter, target_word);
+
+    if (positionsLetterAppears.length == 0) {
+        // letter isn't in the word at all
+        return WRONG;
+    }
+
+    if (positionsLetterAppears.includes(position)) {
+        // letter is in the right place
+        return CORRECT
+    }
+
+    // letter is in the wrong position
+    let numberOfWrongPositionsForThisLetter = target_word.split("").filter((x,p) => x == letter && guess[p] != letter);
+    let numberOfWrongGuessesForThisLetterSoFar = guess.substring(0, position).split("").filter((x, i) => x == letter && current_output[i] == WRONG_POSITION);
+
+    if (numberOfWrongPositionsForThisLetter > numberOfWrongGuessesForThisLetterSoFar) {
+        // letter is in the word, but in a different position
+        return WRONG_POSITION
+    }
+
+    // letter is in word, but not this many times
+    return WRONG
+}
+
